@@ -1,0 +1,967 @@
+\documentclass[12pt,a4paper]{report}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{float}
+
+% Page geometry
+\geometry{
+    left=2.5cm,
+    right=2.5cm,
+    top=3cm,
+    bottom=3cm
+}
+
+% Colors
+\definecolor{primaryblue}{RGB}{0, 102, 204}
+\definecolor{secondarygreen}{RGB}{0, 153, 76}
+\definecolor{codebg}{RGB}{245, 245, 245}
+\definecolor{codeframe}{RGB}{200, 200, 200}
+
+% Hyperref setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primaryblue,
+    filecolor=primaryblue,
+    urlcolor=primaryblue,
+    citecolor=primaryblue
+}
+
+% Code listing style
+\lstset{
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    keywordstyle=\color{primaryblue}\bfseries,
+    commentstyle=\color{gray},
+    stringstyle=\color{secondarygreen},
+    showstringspaces=false,
+    tabsize=4
+}
+
+% Header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyhead[R]{DOE Teaching Lab}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Chapter formatting
+\titleformat{\chapter}[display]
+{\normalfont\huge\bfseries\color{primaryblue}}{\chaptertitlename\ \thechapter}{20pt}{\Huge}
+
+% Custom box for tips
+\newtcolorbox{tipbox}{
+    colback=blue!5!white,
+    colframe=primaryblue,
+    title=Tip,
+    fonttitle=\bfseries
+}
+
+% Custom box for warnings
+\newtcolorbox{warningbox}{
+    colback=orange!5!white,
+    colframe=orange!75!black,
+    title=Warning,
+    fonttitle=\bfseries
+}
+
+% Custom box for examples
+\newtcolorbox{examplebox}{
+    colback=green!5!white,
+    colframe=secondarygreen,
+    title=Example,
+    fonttitle=\bfseries
+}
+
+% Document info
+\title{
+    \vspace{-2cm}
+    {\Huge\bfseries\color{primaryblue} DOE Teaching Lab}\\[0.5cm]
+    {\Large User Manual}\\[1cm]
+    {\large Design of Experiments for Pharmaceutical \& Chemical Sciences}\\[2cm]
+    \includegraphics[width=0.3\textwidth]{placeholder}\\[1cm]
+    {\large Version 1.0}
+}
+\author{Department of Pharmaceutical Sciences}
+\date{\today}
+
+\begin{document}
+
+% Title page
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    {\Huge\bfseries\color{primaryblue} DOE Teaching Lab}\\[1cm]
+    {\Large\bfseries User Manual}\\[0.5cm]
+    {\large Design of Experiments for Pharmaceutical \& Chemical Sciences}\\[3cm]
+
+    \begin{tabular}{c}
+        \hline\\[0.2cm]
+        {\Large Version 1.0}\\[0.2cm]
+        \hline
+    \end{tabular}
+
+    \vfill
+
+    {\large \today}
+\end{titlepage}
+
+% Table of contents
+\tableofcontents
+\newpage
+
+% List of tables
+\listoftables
+\newpage
+
+%=============================================================================
+\chapter{Introduction}
+%=============================================================================
+
+\section{About DOE Teaching Lab}
+
+DOE Teaching Lab is a comprehensive graphical user interface (GUI) application designed for teaching Design of Experiments (DOE) to undergraduate and graduate students in pharmaceutical and chemical sciences. The software provides an integrated environment for learning DOE concepts, generating experimental designs, analyzing data, and optimizing processes.
+
+\section{Key Features}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Interactive Tutorials}: 10 modules covering fundamental to advanced DOE topics
+    \item \textbf{Design Generator}: Create Full Factorial, Central Composite, and Box-Behnken designs
+    \item \textbf{Data Management}: Enter, import, and manage experimental data
+    \item \textbf{Statistical Analysis}: Fit linear, interaction, and quadratic models
+    \item \textbf{Visualization}: Generate 3D surface plots, contour plots, and heatmaps
+    \item \textbf{Optimization}: Find optimal conditions for single or multiple responses
+\end{itemize}
+
+\section{Target Audience}
+
+This software is designed for:
+\begin{itemize}
+    \item Undergraduate students learning DOE fundamentals
+    \item Graduate students studying Response Surface Methodology (RSM)
+    \item Pharmaceutical scientists implementing Quality by Design (QbD)
+    \item Chemical engineers optimizing processes
+    \item Researchers conducting systematic experiments
+\end{itemize}
+
+\section{Document Organization}
+
+This manual is organized as follows:
+\begin{itemize}
+    \item \textbf{Chapter 2}: Installation and system requirements
+    \item \textbf{Chapter 3}: Getting started with the application
+    \item \textbf{Chapter 4}: Detailed guide for each application tab
+    \item \textbf{Chapter 5}: Course curriculum and learning objectives
+    \item \textbf{Chapter 6}: Mathematical background
+    \item \textbf{Chapter 7}: Troubleshooting and FAQ
+    \item \textbf{Appendices}: Reference tables and additional resources
+\end{itemize}
+
+%=============================================================================
+\chapter{Installation}
+%=============================================================================
+
+\section{System Requirements}
+
+\subsection{Minimum Requirements}
+\begin{itemize}
+    \item Operating System: Windows 10, macOS 10.14, or Linux (Ubuntu 18.04+)
+    \item Python: Version 3.7 or higher
+    \item RAM: 4 GB minimum
+    \item Disk Space: 500 MB
+    \item Display: 1280 $\times$ 720 resolution
+\end{itemize}
+
+\subsection{Recommended Requirements}
+\begin{itemize}
+    \item RAM: 8 GB or more
+    \item Display: 1920 $\times$ 1080 resolution
+    \item Python: Version 3.9 or higher
+\end{itemize}
+
+\section{Required Python Packages}
+
+The following Python packages are required:
+
+\begin{table}[H]
+\centering
+\caption{Required Python Packages}
+\label{tab:packages}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Package} & \textbf{Version} & \textbf{Purpose} \\
+\midrule
+NumPy & $\geq$ 1.20 & Numerical computations \\
+Pandas & $\geq$ 1.3 & Data handling \\
+Matplotlib & $\geq$ 3.4 & Plotting and visualization \\
+SciPy & $\geq$ 1.7 & Statistical functions \\
+Tkinter & (built-in) & GUI framework \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Installation Steps}
+
+\subsection{Step 1: Install Python}
+Download and install Python from \url{https://www.python.org/downloads/}
+
+\begin{tipbox}
+Make sure to check ``Add Python to PATH'' during installation on Windows.
+\end{tipbox}
+
+\subsection{Step 2: Install Dependencies}
+Open a terminal or command prompt and run:
+
+\begin{lstlisting}[language=bash]
+pip install numpy pandas matplotlib scipy
+\end{lstlisting}
+
+\subsection{Step 3: Download DOE Teaching Lab}
+Download or clone the DOE Teaching Lab files to your desired location.
+
+\subsection{Step 4: Run the Application}
+Navigate to the application directory and run:
+
+\begin{lstlisting}[language=bash]
+cd doe_teaching_lab
+python main.py
+\end{lstlisting}
+
+\section{Verifying Installation}
+
+To verify the installation, run the following test:
+
+\begin{lstlisting}[language=python]
+python -c "from core.designs import DOEDesigner; print('Installation OK')"
+\end{lstlisting}
+
+If you see ``Installation OK'', the software is ready to use.
+
+%=============================================================================
+\chapter{Getting Started}
+%=============================================================================
+
+\section{Launching the Application}
+
+To start DOE Teaching Lab:
+
+\begin{lstlisting}[language=bash]
+python main.py
+\end{lstlisting}
+
+The main application window will appear with five tabs:
+\begin{enumerate}
+    \item Tutorials
+    \item Design
+    \item Data
+    \item Analysis
+    \item Visualization
+\end{enumerate}
+
+\section{Application Interface Overview}
+
+\begin{figure}[H]
+\centering
+\begin{verbatim}
++------------------------------------------------------------------+
+|  DOE Teaching Lab - Design of Experiments for Pharma/Chemistry   |
++------------------------------------------------------------------+
+|  [Tutorials] [Design] [Data] [Analysis] [Visualization]          |
++------------------------------------------------------------------+
+|                                                                   |
+|                      Main Content Area                            |
+|                                                                   |
++------------------------------------------------------------------+
+|  Status Bar                                         [Help][About] |
++------------------------------------------------------------------+
+\end{verbatim}
+\caption{Main Application Window Layout}
+\label{fig:main-window}
+\end{figure}
+
+\section{Recommended Workflow}
+
+For the best learning experience, follow this workflow:
+
+\begin{enumerate}
+    \item \textbf{Learn} (Tutorials Tab): Start with Module 1 to understand DOE concepts
+    \item \textbf{Design} (Design Tab): Create an experimental design for your factors
+    \item \textbf{Experiment}: Conduct experiments according to the design
+    \item \textbf{Enter Data} (Data Tab): Input your experimental responses
+    \item \textbf{Analyze} (Analysis Tab): Fit a model and examine effects
+    \item \textbf{Optimize} (Visualization Tab): Find optimal conditions
+\end{enumerate}
+
+\begin{examplebox}
+\textbf{Quick Start Example:}
+\begin{enumerate}
+    \item Open the Design tab
+    \item Click ``Tablet Example'' to load sample factors
+    \item Select ``Central Composite (CCD)''
+    \item Click ``Generate Design''
+    \item Click ``Copy to Data Tab''
+    \item Switch to Data tab and click ``Load Sample Data''
+    \item Go to Analysis tab and click ``Fit Model''
+    \item Explore the Visualization tab for response surfaces
+\end{enumerate}
+\end{examplebox}
+
+%=============================================================================
+\chapter{Application Tabs}
+%=============================================================================
+
+\section{Tutorials Tab}
+
+The Tutorials tab provides interactive lessons organized into 10 modules.
+
+\subsection{Navigation}
+
+\begin{itemize}
+    \item \textbf{Module Dropdown}: Select a module (1--10)
+    \item \textbf{Lesson List}: Click to select a specific lesson
+    \item \textbf{Previous/Next}: Navigate between lessons
+    \item \textbf{Mark Complete}: Track your progress
+\end{itemize}
+
+\subsection{Module Overview}
+
+\begin{table}[H]
+\centering
+\caption{Tutorial Modules}
+\label{tab:modules}
+\begin{tabular}{@{}clc@{}}
+\toprule
+\textbf{Module} & \textbf{Topic} & \textbf{Level} \\
+\midrule
+1 & Introduction to DOE & Undergraduate \\
+2 & Full Factorial Designs ($2^k$) & Undergraduate \\
+3 & Visualizing and Interpreting Results & Undergraduate \\
+4 & Fractional Factorial Designs & Undergraduate \\
+5 & Introduction to RSM & Undergraduate \\
+6 & Central Composite Design (CCD) & Graduate \\
+7 & Box-Behnken Designs & Graduate \\
+8 & Model Building and Validation & Graduate \\
+9 & Optimization Techniques & Graduate \\
+10 & Case Studies \& Quality by Design & Graduate \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%------------------------------------------
+\section{Design Tab}
+
+The Design tab allows you to create various experimental designs.
+
+\subsection{Design Types}
+
+\begin{table}[H]
+\centering
+\caption{Available Design Types}
+\label{tab:design-types}
+\begin{tabular}{@{}lp{8cm}@{}}
+\toprule
+\textbf{Design} & \textbf{Description} \\
+\midrule
+Full Factorial ($2^k$) & Tests all combinations at 2 levels. Best for screening. \\
+Full Factorial ($3^k$) & Tests all combinations at 3 levels. Captures curvature. \\
+Fractional Factorial & Subset of full factorial. Fewer runs with aliasing. \\
+Central Composite (CCD) & RSM design with factorial, axial, and center points. \\
+Box-Behnken & 3-level RSM design without corner points. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Adding Factors}
+
+To add a factor:
+\begin{enumerate}
+    \item Enter the factor \textbf{Name} (e.g., ``Temperature'')
+    \item Enter the \textbf{Low} level (e.g., 25)
+    \item Enter the \textbf{High} level (e.g., 40)
+    \item Enter the \textbf{Units} (e.g., ``C'' for Celsius)
+    \item Click \textbf{Add}
+\end{enumerate}
+
+\subsection{Design Options}
+
+\begin{itemize}
+    \item \textbf{Randomize}: Randomize run order to reduce bias
+    \item \textbf{Center Points}: Number of center point replicates (recommended: 3--5)
+\end{itemize}
+
+\subsection{Exporting Designs}
+
+\begin{itemize}
+    \item \textbf{Export to CSV}: Save design matrix as a CSV file
+    \item \textbf{Copy to Data Tab}: Transfer design for data entry
+\end{itemize}
+
+%------------------------------------------
+\section{Data Tab}
+
+The Data tab is used for managing experimental response data.
+
+\subsection{Data Entry Methods}
+
+\begin{enumerate}
+    \item \textbf{Manual Entry}: Double-click a cell to edit
+    \item \textbf{Import CSV}: Load data from external files
+    \item \textbf{Sample Data}: Load built-in pharmaceutical examples
+\end{enumerate}
+
+\subsection{Sample Datasets}
+
+\begin{table}[H]
+\centering
+\caption{Built-in Sample Datasets}
+\label{tab:samples}
+\begin{tabular}{@{}llp{5cm}@{}}
+\toprule
+\textbf{Dataset} & \textbf{Design} & \textbf{Factors} \\
+\midrule
+Tablet Dissolution & CCD & Temperature, pH, Concentration \\
+Nanoparticle Size & Box-Behnken & Surfactant, Sonication, Drug Load \\
+Reaction Yield & $2^3$ Factorial & Temperature, Time, Catalyst \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Summary Statistics}
+
+The Data tab displays summary statistics for the selected response:
+\begin{itemize}
+    \item Sample size ($n$)
+    \item Mean
+    \item Standard deviation
+    \item Minimum and Maximum values
+\end{itemize}
+
+%------------------------------------------
+\section{Analysis Tab}
+
+The Analysis tab is used for fitting regression models and examining effects.
+
+\subsection{Model Types}
+
+\begin{table}[H]
+\centering
+\caption{Regression Model Types}
+\label{tab:model-types}
+\begin{tabular}{@{}lp{8cm}@{}}
+\toprule
+\textbf{Model} & \textbf{Terms Included} \\
+\midrule
+Linear & Main effects only ($\beta_0 + \sum \beta_i x_i$) \\
+With Interactions & Main effects + two-way interactions \\
+Quadratic (RSM) & Main effects + interactions + quadratic terms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Model Statistics}
+
+After fitting, the following statistics are displayed:
+\begin{itemize}
+    \item $R^2$: Proportion of variance explained
+    \item Adjusted $R^2$: Adjusted for number of terms
+    \item RMSE: Root mean square error
+    \item Coefficient table with p-values
+\end{itemize}
+
+\subsection{Effect Plots}
+
+Available plot types:
+\begin{itemize}
+    \item \textbf{Main Effects}: Shows the effect of each factor
+    \item \textbf{Pareto Chart}: Ranks effects by magnitude
+    \item \textbf{Residuals}: Residuals vs. predicted values
+    \item \textbf{Actual vs Predicted}: Model accuracy check
+\end{itemize}
+
+%------------------------------------------
+\section{Visualization Tab}
+
+The Visualization tab generates response surface plots and performs optimization.
+
+\subsection{Plot Types}
+
+\begin{itemize}
+    \item \textbf{Surface}: 3D rotatable surface plot
+    \item \textbf{Contour}: 2D contour lines with fill
+    \item \textbf{Heatmap}: 2D color-coded visualization
+\end{itemize}
+
+\subsection{Plot Settings}
+
+\begin{itemize}
+    \item \textbf{X-Axis Factor}: Factor for horizontal axis
+    \item \textbf{Y-Axis Factor}: Factor for vertical axis
+    \item \textbf{Hold Values}: Fixed values for other factors
+\end{itemize}
+
+\subsection{Optimization}
+
+To find optimal conditions:
+\begin{enumerate}
+    \item Select goal: \textbf{Maximize} or \textbf{Minimize}
+    \item Click \textbf{Find Optimum}
+    \item Review optimal factor settings and predicted response
+\end{enumerate}
+
+\subsection{Prediction}
+
+To predict at a specific point:
+\begin{enumerate}
+    \item Enter values for all factors
+    \item Click \textbf{Predict}
+    \item View the predicted response
+\end{enumerate}
+
+%=============================================================================
+\chapter{Course Curriculum}
+%=============================================================================
+
+\section{Learning Objectives}
+
+Upon completing all modules, students will be able to:
+\begin{enumerate}
+    \item Explain the advantages of DOE over one-factor-at-a-time experiments
+    \item Design and analyze full and fractional factorial experiments
+    \item Interpret main effects and interaction effects
+    \item Apply Response Surface Methodology for optimization
+    \item Select appropriate designs (CCD, Box-Behnken) for different situations
+    \item Validate regression models using statistical diagnostics
+    \item Implement Quality by Design principles in pharmaceutical development
+\end{enumerate}
+
+\section{Undergraduate Modules (1--5)}
+
+\subsection{Module 1: Introduction to DOE}
+\textbf{Topics:}
+\begin{itemize}
+    \item What is Design of Experiments?
+    \item Terminology: Factors, Levels, Response, Runs
+    \item OFAT vs. Factorial approaches
+    \item Pharmaceutical applications
+\end{itemize}
+
+\subsection{Module 2: Full Factorial Designs}
+\textbf{Topics:}
+\begin{itemize}
+    \item $2^2$ and $2^3$ factorial designs
+    \item Calculating main effects
+    \item Understanding interactions
+    \item Coded vs. actual factor levels
+\end{itemize}
+
+\subsection{Module 3: Visualizing Results}
+\textbf{Topics:}
+\begin{itemize}
+    \item Main effect plots
+    \item Interaction plots
+    \item Pareto charts
+    \item Contour and surface plots
+\end{itemize}
+
+\subsection{Module 4: Fractional Factorial Designs}
+\textbf{Topics:}
+\begin{itemize}
+    \item Why use fractional designs?
+    \item Resolution III, IV, and V
+    \item Aliasing and confounding
+    \item Screening experiments
+\end{itemize}
+
+\subsection{Module 5: Introduction to RSM}
+\textbf{Topics:}
+\begin{itemize}
+    \item Purpose of Response Surface Methodology
+    \item First-order vs. second-order models
+    \item The quadratic model
+    \item Finding the optimum
+\end{itemize}
+
+\section{Graduate Modules (6--10)}
+
+\subsection{Module 6: Central Composite Design}
+\textbf{Topics:}
+\begin{itemize}
+    \item CCD structure: factorial, axial, center points
+    \item Face-centered vs. rotatable designs
+    \item Choosing alpha values
+    \item Practical considerations
+\end{itemize}
+
+\subsection{Module 7: Box-Behnken Designs}
+\textbf{Topics:}
+\begin{itemize}
+    \item Box-Behnken structure
+    \item Comparison with CCD
+    \item Advantages and limitations
+    \item When to choose Box-Behnken
+\end{itemize}
+
+\subsection{Module 8: Model Validation}
+\textbf{Topics:}
+\begin{itemize}
+    \item $R^2$ and Adjusted $R^2$
+    \item Lack of fit test
+    \item Residual analysis
+    \item Confirmation experiments
+\end{itemize}
+
+\subsection{Module 9: Optimization}
+\textbf{Topics:}
+\begin{itemize}
+    \item Single response optimization
+    \item Multiple response optimization
+    \item Desirability function approach
+    \item Constrained optimization
+\end{itemize}
+
+\subsection{Module 10: Case Studies \& QbD}
+\textbf{Topics:}
+\begin{itemize}
+    \item Quality by Design principles
+    \item Design space concept
+    \item Regulatory considerations
+    \item Complete case studies
+\end{itemize}
+
+%=============================================================================
+\chapter{Mathematical Background}
+%=============================================================================
+
+\section{The General Linear Model}
+
+The response $y$ is modeled as a function of $k$ factors:
+
+\begin{equation}
+y = \beta_0 + \sum_{i=1}^{k} \beta_i x_i + \epsilon
+\end{equation}
+
+where:
+\begin{itemize}
+    \item $\beta_0$ = intercept
+    \item $\beta_i$ = coefficient for factor $x_i$
+    \item $\epsilon$ = random error
+\end{itemize}
+
+\section{The Quadratic Model (RSM)}
+
+For Response Surface Methodology, the second-order model is used:
+
+\begin{equation}
+y = \beta_0 + \sum_{i=1}^{k} \beta_i x_i + \sum_{i=1}^{k} \beta_{ii} x_i^2 + \sum_{i<j} \beta_{ij} x_i x_j + \epsilon
+\end{equation}
+
+\subsection{Two-Factor Example}
+
+For two factors ($x_1$, $x_2$):
+
+\begin{equation}
+y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \beta_{11} x_1^2 + \beta_{22} x_2^2 + \beta_{12} x_1 x_2
+\end{equation}
+
+\section{Coded Variables}
+
+Factors are coded to the range $[-1, +1]$ using:
+
+\begin{equation}
+x_{coded} = \frac{x_{actual} - x_{center}}{x_{range}/2}
+\end{equation}
+
+where:
+\begin{itemize}
+    \item $x_{center} = (x_{high} + x_{low})/2$
+    \item $x_{range} = x_{high} - x_{low}$
+\end{itemize}
+
+\section{Effect Calculations}
+
+\subsection{Main Effect}
+
+The main effect of factor $A$ is:
+
+\begin{equation}
+Effect_A = \bar{y}_{A+} - \bar{y}_{A-}
+\end{equation}
+
+where $\bar{y}_{A+}$ is the mean response at the high level of $A$.
+
+\subsection{Interaction Effect}
+
+The interaction effect of factors $A$ and $B$ is:
+
+\begin{equation}
+Effect_{AB} = \frac{1}{2}\left[(Effect_A \text{ at } B+) - (Effect_A \text{ at } B-)\right]
+\end{equation}
+
+\section{Model Statistics}
+
+\subsection{Coefficient of Determination}
+
+\begin{equation}
+R^2 = 1 - \frac{SS_{residual}}{SS_{total}} = \frac{SS_{regression}}{SS_{total}}
+\end{equation}
+
+\subsection{Adjusted R-squared}
+
+\begin{equation}
+R^2_{adj} = 1 - \frac{SS_{residual}/(n-p)}{SS_{total}/(n-1)}
+\end{equation}
+
+where $n$ = number of observations and $p$ = number of parameters.
+
+\subsection{Root Mean Square Error}
+
+\begin{equation}
+RMSE = \sqrt{\frac{SS_{residual}}{n-p}}
+\end{equation}
+
+\section{Design Matrices}
+
+\subsection{Number of Runs}
+
+\begin{table}[H]
+\centering
+\caption{Number of Runs for Different Designs}
+\label{tab:runs}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Design} & \textbf{Formula} & \textbf{k=2} & \textbf{k=3} \\
+\midrule
+Full Factorial & $2^k$ & 4 & 8 \\
+CCD & $2^k + 2k + n_0$ & 11 & 17 \\
+Box-Behnken & varies & -- & 15 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{CCD Alpha Values}
+
+For rotatability:
+\begin{equation}
+\alpha = (2^k)^{1/4}
+\end{equation}
+
+\begin{table}[H]
+\centering
+\caption{CCD Alpha Values for Rotatability}
+\label{tab:alpha}
+\begin{tabular}{@{}cc@{}}
+\toprule
+\textbf{Factors (k)} & \textbf{Alpha ($\alpha$)} \\
+\midrule
+2 & 1.414 \\
+3 & 1.682 \\
+4 & 2.000 \\
+5 & 2.378 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=============================================================================
+\chapter{Troubleshooting}
+%=============================================================================
+
+\section{Common Issues}
+
+\subsection{Application Won't Start}
+
+\begin{warningbox}
+\textbf{Symptom}: Error message when running \texttt{python main.py}
+
+\textbf{Solutions}:
+\begin{enumerate}
+    \item Verify Python version: \texttt{python --version} (must be 3.7+)
+    \item Install missing packages: \texttt{pip install numpy pandas matplotlib scipy}
+    \item Check you're in the correct directory
+\end{enumerate}
+\end{warningbox}
+
+\subsection{``No Data Available'' Error}
+
+\textbf{Cause}: Attempting to analyze before loading data
+
+\textbf{Solution}: Go to the Data tab first and either:
+\begin{itemize}
+    \item Load sample data
+    \item Import a CSV file
+    \item Copy design from Design tab
+\end{itemize}
+
+\subsection{``Fit a Model First'' Error}
+
+\textbf{Cause}: Attempting visualization before model fitting
+
+\textbf{Solution}: Go to Analysis tab and click ``Fit Model'' before using Visualization tab.
+
+\subsection{Plot Display Issues}
+
+\textbf{Possible causes and solutions}:
+\begin{itemize}
+    \item \textbf{Blank plot}: Check that response column has numeric values
+    \item \textbf{Distorted surface}: Adjust factor ranges or hold values
+    \item \textbf{Cannot rotate 3D plot}: Use the toolbar pan/zoom tools
+\end{itemize}
+
+\subsection{Box-Behnken Error}
+
+\textbf{Symptom}: ``Box-Behnken requires at least 3 factors''
+
+\textbf{Solution}: Box-Behnken design requires minimum 3 factors. Use CCD or factorial for 2 factors.
+
+\section{Frequently Asked Questions}
+
+\subsection{How many center points should I use?}
+
+For most designs, 3--5 center points are recommended. Center points:
+\begin{itemize}
+    \item Provide estimate of pure error
+    \item Enable lack of fit test
+    \item Detect curvature in factorial designs
+\end{itemize}
+
+\subsection{When should I use CCD vs. Box-Behnken?}
+
+\begin{itemize}
+    \item \textbf{Use CCD when}: You need corner points, want rotatability, or have 2 factors
+    \item \textbf{Use Box-Behnken when}: Corner points are impractical, you want fewer runs, or extreme conditions should be avoided
+\end{itemize}
+
+\subsection{How do I interpret p-values?}
+
+\begin{itemize}
+    \item $p < 0.05$: Effect is statistically significant (95\% confidence)
+    \item $p < 0.01$: Effect is highly significant
+    \item $p > 0.05$: Effect may not be significant
+\end{itemize}
+
+\subsection{What is a good R-squared value?}
+
+\begin{itemize}
+    \item $R^2 > 0.9$: Excellent fit
+    \item $R^2 = 0.7-0.9$: Good fit
+    \item $R^2 < 0.7$: May need additional terms or factors
+\end{itemize}
+
+%=============================================================================
+\appendix
+\chapter{Quick Reference Tables}
+%=============================================================================
+
+\section{Design Selection Guide}
+
+\begin{table}[H]
+\centering
+\caption{Design Selection Guide}
+\label{tab:design-guide}
+\begin{tabular}{@{}p{4cm}p{3cm}p{5cm}@{}}
+\toprule
+\textbf{Objective} & \textbf{Design} & \textbf{Notes} \\
+\midrule
+Screen many factors & Fractional Factorial & Resolution IV or higher \\
+Study 2--4 factors & Full Factorial & 2 levels sufficient \\
+Optimize with curvature & CCD or Box-Behnken & Quadratic model \\
+Avoid extreme conditions & Box-Behnken & No corner points \\
+Precise optimization & CCD (rotatable) & Uniform variance \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Model Selection Guide}
+
+\begin{table}[H]
+\centering
+\caption{Model Selection Guide}
+\label{tab:model-guide}
+\begin{tabular}{@{}lp{8cm}@{}}
+\toprule
+\textbf{Model} & \textbf{When to Use} \\
+\midrule
+Linear & Screening, no curvature expected \\
+Interaction & Main effects + suspected interactions \\
+Quadratic & Optimization, curvature present, RSM designs \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Keyboard Shortcuts}
+
+\begin{table}[H]
+\centering
+\caption{Keyboard Shortcuts}
+\label{tab:shortcuts}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Key} & \textbf{Action} \\
+\midrule
+Enter (in equation) & Generate plot \\
+Double-click (in table) & Edit cell \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=============================================================================
+\chapter{Glossary}
+%=============================================================================
+
+\begin{description}[leftmargin=!,labelwidth=3cm]
+    \item[ANOVA] Analysis of Variance
+    \item[CCD] Central Composite Design
+    \item[Coded Variable] Factor scaled to $[-1, +1]$ range
+    \item[Confounding] Aliasing of effects in fractional designs
+    \item[DOE] Design of Experiments
+    \item[Factor] Independent variable in an experiment
+    \item[Interaction] Combined effect of two or more factors
+    \item[Level] Specific value of a factor
+    \item[Main Effect] Average effect of a single factor
+    \item[QbD] Quality by Design
+    \item[Resolution] Measure of aliasing in fractional designs
+    \item[Response] Dependent variable (output)
+    \item[RSM] Response Surface Methodology
+    \item[Run] Single experimental condition
+\end{description}
+
+%=============================================================================
+\chapter{References}
+%=============================================================================
+
+\begin{enumerate}
+    \item Box, G.E.P., Hunter, J.S., \& Hunter, W.G. (2005). \textit{Statistics for Experimenters: Design, Innovation, and Discovery} (2nd ed.). Wiley.
+
+    \item Montgomery, D.C. (2017). \textit{Design and Analysis of Experiments} (9th ed.). Wiley.
+
+    \item Myers, R.H., Montgomery, D.C., \& Anderson-Cook, C.M. (2016). \textit{Response Surface Methodology: Process and Product Optimization Using Designed Experiments} (4th ed.). Wiley.
+
+    \item ICH Q8(R2). (2009). \textit{Pharmaceutical Development}. International Council for Harmonisation.
+
+    \item ICH Q9. (2005). \textit{Quality Risk Management}. International Council for Harmonisation.
+
+    \item ICH Q10. (2008). \textit{Pharmaceutical Quality System}. International Council for Harmonisation.
+\end{enumerate}
+
+\end{document}
